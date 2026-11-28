@@ -1,0 +1,122 @@
+name: Update Profile
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      xcpc_version:
+        description: "XCPC Workstation release tag (empty for latest)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    name: Render Cards, Badges & Training Stats
+    runs-on: ubuntu-24.04
+    env:
+      CF_HANDLE: jiangly
+      ATCODER_HANDLE: jiangly
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache xcpc sync database
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/xcpc-workstation
+          key: xcpc-sync-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            xcpc-sync-${{ runner.os }}-
+
+      - name: Download xcpc CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
+          XCPC_VERSION: ${{ inputs.xcpc_version }}
+        run: |
+          API_URL="https://api.github.com/repos/lihaoze123/xcpc-workstation/releases"
+          if [[ -n "$XCPC_VERSION" ]]; then
+            RELEASE_JSON=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "${API_URL}/tags/${XCPC_VERSION}")
+          else
+            RELEASE_JSON=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" "${API_URL}?per_page=10" \
+              | python3 -c 'import sys, json; rs = json.load(sys.stdin); print(json.dumps(next(r for r in rs if not r.get("draft") and any("xcpc-cli-" in a["name"] and a["name"].endswith("-linux-x86_64.tar.gz") for a in r.get("assets", [])))))')
+          fi
+
+          ASSET_URL=$(printf '%s' "$RELEASE_JSON" | python3 -c 'import sys, json; r = json.load(sys.stdin); print(next(a["browser_download_url"] for a in r["assets"] if a["name"].startswith("xcpc-cli-") and a["name"].endswith("-linux-x86_64.tar.gz")))')
+          TAG_NAME=$(printf '%s' "$RELEASE_JSON" | python3 -c 'import sys, json; print(json.load(sys.stdin)["tag_name"])')
+          echo "Installing xcpc CLI from ${TAG_NAME}: ${ASSET_URL}"
+
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL "$ASSET_URL" | tar -xz -C "$HOME/.local/bin"
+          chmod +x "$HOME/.local/bin/xcpc"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/xcpc" --version
+
+      - name: Install profile-card plugin
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          PLUGIN_URL=$(curl -fsSL -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/lihaoze123/xcpc-plugin-profile-card/releases/latest" \
+            | python3 -c 'import sys, json; r = json.load(sys.stdin); print(next(a["browser_download_url"] for a in r["assets"] if a["name"].endswith(".zip")))')
+          echo "Installing profile-card from ${PLUGIN_URL}"
+          curl -fsSL "$PLUGIN_URL" -o /tmp/profile-card.zip
+          xcpc plugin install /tmp/profile-card.zip
+          xcpc plugin trust profile-card
+          xcpc plugin enable profile-card
+
+      - name: Render SVG badges & profile cards
+        run: |
+          mkdir -p assets
+
+          render_svg() {
+            local tool="$1"
+            local out="$2"
+            shift 2
+            local tmp="/tmp/$(basename "$out")"
+            if xcpc tool run "$tool" "$@" --json \
+              | jq -er '.blocks[] | select(.type=="svg") | .svg' > "$tmp"; then
+              mv "$tmp" "$out"
+              echo "Rendered $out"
+            else
+              echo "::warning::Failed to render $out; keeping previous version"
+              rm -f "$tmp"
+            fi
+          }
+
+          render_svg profile-card:render_badge assets/cf-badge-flat.svg \
+            --input platform=codeforces --input handle="$CF_HANDLE" --input style=flat --input refresh=true
+          render_svg profile-card:render_badge assets/atcoder-badge-flat.svg \
+            --input platform=atcoder --input handle="$ATCODER_HANDLE" --input style=flat --input refresh=true
+
+          render_svg profile-card:render_badge assets/cf-badge.svg \
+            --input platform=codeforces --input handle="$CF_HANDLE" --input style=for-the-badge
+          render_svg profile-card:render_badge assets/atcoder-badge.svg \
+            --input platform=atcoder --input handle="$ATCODER_HANDLE" --input style=for-the-badge
+
+          render_svg profile-card:render_card assets/cf-card.svg \
+            --input platform=codeforces --input handle="$CF_HANDLE"
+          render_svg profile-card:render_card assets/atcoder-card.svg \
+            --input platform=atcoder --input handle="$ATCODER_HANDLE"
+
+      - name: Sync OJ submissions & update training stats
+        run: |
+          xcpc sync handle codeforces "$CF_HANDLE"
+          xcpc sync handle atcoder "$ATCODER_HANDLE"
+          xcpc sync || echo "::warning::xcpc sync returned non-zero; using available cached data"
+          xcpc training dashboard --window 30d --json > /tmp/dashboard.json
+          python3 scripts/update-readme.py /tmp/dashboard.json README.md
+
+      - name: Commit updated assets & README
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update profile cards, badges, and training stats"
+            git push
+          else
+            echo "No changes to commit."
+          fi
