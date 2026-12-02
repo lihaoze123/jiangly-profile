@@ -52,7 +52,7 @@
 | `games` | 3 | 2700 |
 | `implementation` | 3 | 3233 |
 
-<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-01T13:33:05Z</code></sub>
+<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-02T19:35:31Z</code></sub>
 <!-- XCPC-TRAINING-STATS:END -->
 
 ## 工作流与本地复现
