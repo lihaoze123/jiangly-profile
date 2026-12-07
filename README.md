@@ -51,7 +51,7 @@
 | `math` | 3 | 3350 |
 | `brute force` | 2 | — |
 
-<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-06T05:13:43Z</code></sub>
+<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-07T05:38:25Z</code></sub>
 <!-- XCPC-TRAINING-STATS:END -->
 
 ## 工作流与本地复现
