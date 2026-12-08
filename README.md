@@ -29,29 +29,20 @@
 | :---: | :---: | :---: | :---: | :---: |
 | **10,497** | **22** | **0** | **0** 天 | **24** 天 |
 
-### 难度分布（近 30 天统一 Rating）
-
-| 难度区间 | AC 数 | 占比分布 |
-| :--- | ---: | :--- |
-| `<1200` | 1 | `██░░░░░░░░░░░░░░` |
-| `2000-2399` | 2 | `█████░░░░░░░░░░░` |
-| `2400-2799` | 1 | `██░░░░░░░░░░░░░░` |
-| `2800+` | 7 | `████████████████` |
-
 ### 高频算法标签（Top 8）
 
 | 标签 | AC 数 | 平均 Rating |
 | :--- | ---: | ---: |
-| `dp` | 6 | 2950 |
-| `binary search` | 3 | 2700 |
-| `bitmasks` | 3 | 3350 |
-| `combinatorics` | 3 | 3400 |
-| `games` | 3 | 2700 |
-| `implementation` | 3 | 3233 |
-| `math` | 3 | 3350 |
+| `dp` | 6 | — |
+| `binary search` | 3 | — |
+| `bitmasks` | 3 | — |
+| `combinatorics` | 3 | — |
+| `games` | 3 | — |
+| `implementation` | 3 | — |
+| `math` | 3 | — |
 | `brute force` | 2 | — |
 
-<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-07T05:38:25Z</code></sub>
+<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-08T09:19:42Z</code></sub>
 <!-- XCPC-TRAINING-STATS:END -->
 
 ## 工作流与本地复现
