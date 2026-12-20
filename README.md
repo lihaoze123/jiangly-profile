@@ -27,22 +27,22 @@
 <!-- XCPC-TRAINING-STATS:START -->
 | 累计 AC | 近 30 天 AC | 近 7 天 AC | 当前连击 | 最长连击 |
 | :---: | :---: | :---: | :---: | :---: |
-| **10,498** | **17** | **0** | **0** 天 | **24** 天 |
+| **10,498** | **14** | **0** | **0** 天 | **24** 天 |
 
 ### 高频算法标签（Top 8）
 
 | 标签 | AC 数 | 平均 Rating |
 | :--- | ---: | ---: |
 | `dp` | 6 | — |
-| `bitmasks` | 3 | — |
-| `combinatorics` | 3 | — |
 | `greedy` | 3 | — |
-| `math` | 3 | — |
 | `binary search` | 2 | — |
+| `bitmasks` | 2 | — |
 | `brute force` | 2 | — |
 | `fft` | 2 | — |
+| `games` | 2 | — |
+| `math` | 2 | — |
 
-<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-19T03:27:49Z</code></sub>
+<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-20T03:07:49Z</code></sub>
 <!-- XCPC-TRAINING-STATS:END -->
 
 ## 工作流与本地复现
