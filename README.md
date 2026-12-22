@@ -42,7 +42,7 @@
 | `constructive algorithms` | 1 | — |
 | `dfs and similar` | 1 | — |
 
-<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-21T03:30:06Z</code></sub>
+<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-22T05:03:54Z</code></sub>
 <!-- XCPC-TRAINING-STATS:END -->
 
 ## 工作流与本地复现
