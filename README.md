@@ -39,7 +39,7 @@
 | `shortest paths` | 1 | — |
 | `trees` | 1 | — |
 
-<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-24T04:28:04Z</code></sub>
+<sub>数据由 <code>xcpc sync</code> 与 <code>xcpc training dashboard --window 30d --json</code> 自动生成 · 最近同步：<code>2026-12-25T04:07:22Z</code></sub>
 <!-- XCPC-TRAINING-STATS:END -->
 
 ## 工作流与本地复现
